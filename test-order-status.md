@@ -782,3 +782,18 @@ restocked, coins NOT refunded, coupon and slot NOT released; cron log says `skip
 
 Covered by `packages/cron/__tests__/payment-initiated-orders.test.js` (3 new race cases; the 6
 existing cases unchanged). Needs a backend deploy (cron service) to take effect.
+
+## 17. Which code the rider used to mark Delivered  (master-OTP measurement)
+
+The delivery app still accepts **either** the customer's own 6-digit delivery code **or** the shared
+master code (unchanged). The order now records which one matched in `deliveryConfirmedBy`
+(`CUSTOMER_OTP` / `MASTER_OTP`; `null` on old orders, admin closes and undelivered orders).
+
+✅ Rider closes with the customer's code → order Closed, `deliveryConfirmedBy: "CUSTOMER_OTP"`, no alert row.
+✅ Rider closes with the master code → order Closed, `deliveryConfirmedBy: "MASTER_OTP"`, and one `logs`
+row `meta.code: "delivery.master_otp_used"` (order / rider / store ids only, no codes) that appears in
+the next daily **Payment alert digest** email as "Order delivered with the master OTP".
+✅ Wrong code → 400 as before, field stays `null`, no alert. Customer app order list/detail never shows the field.
+
+Covered by `packages/delivery/__tests__/delivery-confirmed-by.test.js` (6). Needs a backend deploy
+(delivery + cron services) to take effect.
