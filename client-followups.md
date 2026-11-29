@@ -710,6 +710,20 @@ The API now answers every invoice request with 200 + the PDF (no redirect, no li
 
 ---
 
+## CH-24 · Refund wallet to bank via Razorpay (admin only) — built on dev, uncommitted, not yet walked
+
+Super admin sends a customer's wallet coins back to his card/UPI (OTP to the owner's phone). Guide: `test-wallet-refund-to-bank.md`.
+
+| Client | What to do | Status |
+|---|---|---|
+| **backend** | admin routes `/admin/user/:userId/bank-refund/*`, wallet-history adds `canRefundToBank` and `refundInProgress` (additive), Razorpay `refund.*` webhook, reconcile cron, reopen and delete-account blocks. Kill switch `WALLET_BANK_REFUND_ENABLED`, `REFUND_APPROVER_PHONE`. | ✅ built (uncommitted) |
+| **admin** | `RefundToBankModal.tsx` + `WalletHistoryDrawer.tsx` (button, chip, banner). | ✅ built (uncommitted) |
+| **android / ios / web** | None. The ledger already shows each row's title and description ("Refunded to bank account", "Refund to bank failed — money returned to wallet"). Delete-account may now return 409 while a refund is open; the existing error message path shows it. | — |
+| **delivery** | Not affected. | — |
+| **picker** | Not affected. | — |
+
+---
+
 ## Future changes
 **This file is COMPLETE for inventory-v2** — CH-1…6 cover every shipped backend change (Phases 0–4) with a
 per-client checklist + exact endpoints, and CH-7 covers the one optional P9 item (with its backend prerequisite).
