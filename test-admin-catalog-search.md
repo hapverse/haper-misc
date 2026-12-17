@@ -541,3 +541,10 @@ No schema change, no migration. Backend only; deploy of haper-backend needed.
 - ✅ Store admin of store A never sees store B's items on `sortBy=popular` / `popular=true`.
 - ❌ `popular=abc` → 403 (boolean only). ❌ `sortBy=bogus` → 403.
 - `catalog-summary` accepts `popular` / `sortBy=popular` but its counts do not change.
+
+## Relevance: name matches first, word-start tags (admin Items page)
+Backend only (`getAdminCatalogPage` / `getAdminCatalogSummary`); deploy haper-backend to dev. Automated: `cd packages/admin && NODE_ENV=test npx jest admin-item-catalog-search-relevance --runInBand --coverage=false`.
+- ✅ Search `rin` → Rin products (Rin Detergent Bar etc.) are on page 1, first; Brinjal / Mirinda / Glycerin still match but rank below them. The tiles/total equal the list total.
+- ✅ Tags / category / sub-category match at a word START only: `drink` finds items tagged "drink,beverage"; `rin` no longer pulls in Dabur Honey / Glucon-D just because they are tagged "drink".
+- ✅ Partial barcode, iId or shelf code (e.g. `0301234`, `B02`) still finds the item; `rin bar` (multi-word) works.
+- ❌ Queries like `rin(` or `a.b` return a normal (maybe empty) list, never an error.
