@@ -102,6 +102,8 @@ Plan: plan-b2b-business-mode.md (T1-T3). Super admin only (product master API).
 - ✅ Untick "Wholesale-only item" on a product that has tiers: dialog "Remove the bulk discounts too?" with "Keep wholesale-only" (default focus) / "Remove discounts". Keep -> still ticked, rows intact. Remove -> unticked, block hidden; Save sends `wholesaleOnly: false` and `wholesaleTiers: []`; reopen the product: no tiers. No dialog when there are no tiers.
 - ✅ Product that never had tiers: Save body has no `wholesaleTiers` key (unchanged from before).
 - Dark and light themes readable; keyboard order qty -> % -> remove per row, then Add tier, preview store select, tick, Save.
+- Update 2026-12-17: the block now has a "Discount type" switch, "% off | Rs off per pack" (default "% off"). With rows present, switching asks "Switch to Rs off?" and clears the rows on "Switch and clear". The error list above is for the "% off" type; flat rows have their own rules and a cap (at most half the lowest store price). Steps: `test-wholesale-flat-tiers.md` (F1-F3).
+- Percent products look and save exactly as in the steps above (body rows stay `{ minQty, percent }`).
 - Needs backend `wholesaleTiers` + `/wholesale-tiers/preview` on dev. Automated: `npx vitest run src/pages/Products`.
 
 ## 11. Online payment switch (retailer Payment options)

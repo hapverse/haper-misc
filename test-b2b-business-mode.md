@@ -272,7 +272,7 @@ Open "Maggi Pack of 100" in Business. The table sits as a white "Bulk price" car
 
 ### T6. Checkout matches the cart (parity)
 - ✅ **T6.1** Place the 12-pack order (online). The stored order line has: `salePrice` 1127, `originalSalePrice` 1150, `discountAmount` 23.
-- ✅ **T6.2** The stored order line has one `appliedDiscounts` entry: `{"kind":"WHOLESALE_TIER","minQty":10,"type":"PERCENT","value":2,"amount":23}`. This is the stored record (admin or database view). The **customer's** order detail shows only `{label, amount}` for each entry. See note 7 in section 11.
+- ✅ **T6.2** The stored order line has one `appliedDiscounts` entry: `{"kind":"WHOLESALE_TIER","minQty":10,"type":"PERCENT","value":2,"amount":23}`. This is the stored record (admin or database view). For a product with flat-rupee tiers, `type` is `"FLAT"` and `value` is the rupees off each pack (see `test-wholesale-flat-tiers.md`). The **customer's** order detail shows only `{label, amount}` for each entry. See note 7 in section 11.
 - ✅ **T6.3** The order's `discountTotal` includes 276.
 - ✅ **T6.4** The line's `costPrice` is the cost at sale time, unchanged. Profit is still (paid - cost) x quantity.
 - ❌ **T6.5** The stored order line has no `tierSource` key. (It is removed before saving.)
