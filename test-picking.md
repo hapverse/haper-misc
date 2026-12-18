@@ -431,6 +431,11 @@ On **Order B**, mark one line out of stock:
 
 ---
 
+### U. Shelf location in Admin Order details  (feat: admin FE only, no backend change)
+- ✅ Open an order (Orders → Order #HP…) → under an item's brand/weight line a chip "Shelf AG72" shows for items with a real shelf code.
+- ✅ Items whose shelf is blank or the placeholder "DefaultShelf1" (any case) show no chip and no empty gap.
+- ❌ Chip must never read "Shelf DefaultShelf1" or "Shelf undefined".
+
 ## Negative / edge cases to confirm
 - **Partial above required** → **+** disabled; server 400 if forced.
 - **Pick quantity 0** → not possible (min 1).
