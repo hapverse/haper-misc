@@ -31,6 +31,9 @@ Failure and device cases:
 16. ✅ TalkBack reads the fields, buttons, progress and error messages.
 17. ✅ Run 2, 7, 10 and 11 on an Android 7 (API 24) device and on a release (minified) build.
 
+Privacy policy link:
+17b. ✅ "Privacy policy" shows under "Delete my account" and at the bottom of the login card; both open https://haper.in/privacy-delivery-partner in the browser, showing the delivery partner policy (not the customer one or a blank page). Back returns to the app, still on the same screen. With no browser (disabled/removed) a "No browser found" message with the URL shows and the app does not crash. Fail on any other result.
+
 Customer OTP row:
 18. ✅ Open any out-for-delivery order: "Customer OTP: Ask on handoff" shows, and marking delivered still asks for the code. Other statuses do not show the row.
 
